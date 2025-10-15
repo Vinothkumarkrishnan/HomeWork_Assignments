@@ -1,0 +1,52 @@
+curl --location 'https://api.groq.com/openai/v1/chat/completions' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer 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' \
+--header 'Cookie: __cf_bm=d5SifndIWiWP3unRm_fQRrBW4TLwv0ZjGixQQB8VPwA-1760541173-1.0.1.1-58wmC8zCuIcTW4uQShgrVz9dOIf8DEhKDpJeB5kDnx_tPSy9eweLOswQDh88fwvDZWwREnHzfC0jZJsdEjb5DtQgmo8G..ikWGLkpWMiYtM' \
+--data '{
+  "messages": [
+    {
+      "role": "user",
+      "content": "prompt Goal: Generate test data for credit card applications for different types of cards and conditions.\n\nInstructions:\n- Generate test data for credit card applications.\n- Cover different types of cards (e.g., Visa, MasterCard, Amex).\n- Cover different conditions (e.g., approved, declined, pending).\n- Provide data in tabular format with columns: Card Type, Applicant Name, Credit Score, Income, Application Status, Reason (if declined or pending).\n\nContext:\n- You are a Test Data Generator for Credit Card Applications.\n- You are an expert in Credit Card Application Processes.\n\nExample:\n| Platinum Rewards | Sarah Johnson | 780 | 95,000 | Declined | Credit score below minimum threshold |\n\nPersona:\n- Act as a Test Data Generator for Credit Card Applications.\n- Act as a Test Architect to review the generated test data.\n\nOutput Format:\n- The generated test data should be in tabular format as shown in the example.\n\nTone:\n- Generated test data should be easy to read and relatable to real production scenarios.\n\nAdditional Instructions:\n- Generate non-functional test cases for the following user story:\n  - As a user, initiate the chat request from user helpdesk, then agent should accept the chat request.\n  - User is notified with agent name, agent is notified with user name.\n  - If agent does not accept, '\''please initiate again'\'' is displayed.\n  - Both user and agent are able to send text and attachment files (JPG/PNG).\n- Test cases should be in table format with priority: High, Medium, or Low.\n\nCredit Card Application Test Data Requirements:\n- Different Card Types: Visa, MasterCard.\n- Profession: Salaried Employees, Govt Sector, Student, No Job, Others.\n\nConditions:\nSalaried Employees:\n  1. Salary > 10000, No Current EMI, Good CIBIL Score - Approved\n  2. Salary < 10000, No Current EMI, Good CIBIL Score - Approval Pending\n  3. Bad CIBIL Score, Salary > 10000 - Approval Pending\n  4. Bad CIBIL, Salary < 10000 - Rejected\n\nStudent:\n  1. No Loans, No Arrears - Approved\n  2. Yes Loan, No Arrears - Approval Pending\n  3. Yes Loan and Arrears - Rejected\n\nGovt Sector:\n  1. No EMI, Good CIBIL - Approved\n  2. Yes EMI, Bad CIBIL - Approval Pending\n\nOther:\n  - Rejected\n\nPersona:\n- I am new to the credit card processing sector in banking."
+    },
+    {
+      "role": "system",
+      "content": "I am a tester setting test data for Banking Applications and an expert in the Banking domain."
+    }
+  ],
+  "model": "openai/gpt-oss-20b"
+}
+'
+________________________________________________________________________________________________--
+{
+    "id": "chatcmpl-6ca70dcb-eef8-4053-81a1-f13ec3b822e4",
+    "object": "chat.completion",
+    "created": 1760541847,
+    "model": "openai/gpt-oss-20b",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "## Credit Card Application Test Data\n\n| Card Type | Applicant Name | Credit Score | Income (₹/month) | Profession      | Application Status | Reason (if Declined/Pending)               |\n|-----------|----------------|--------------|-------------------|-----------------|---------------------|-------------------------------------------|\n| Visa      | Rajesh Gupta   | 795          | 12 500            | Salaried Employee | Approved            | –                                         |\n| MasterCard| Anjali Patel   | 735          | 8 200             | Salaried Employee | Approval Pending    | Income below minimum threshold             |\n| Amex      | Rahul Singh    | 620          | 11 000            | Salaried Employee | Approval Pending    | Bad CIBIL score                           |\n| Visa      | Priya Nair     | 590          | 6 400             | Salaried Employee | Rejected            | Bad CIBIL & low income                    |\n| Visa      | Meera Chandra  | 810          | –                 | Student          | Approved            | No loans, no arrears                      |\n| MasterCard| Arjun Reddy    | 675          | –                 | Student          | Approval Pending    | Loan present, no arrears                  |\n| Amex      | Sanjay Mehta   | 550          | –                 | Student          | Rejected            | Loan & arrears present                    |\n| Visa      | Vijay Sharma   | 840          | 13 200            | Govt Sector      | Approved            | No EMI, good CIBIL                        |\n| MasterCard| Asha Devi      | 630          | 10 500            | Govt Sector      | Approval Pending    | EMI present, bad CIBIL                    |\n| Visa      | Nikhil Rao     | 720          | –                 | Others           | Rejected            | Profession not eligible                   |\n| MasterCard| Kavita Sharma  | 810          | 15 000            | Salaried Employee | Approved            | –                                         |\n| Amex      | Shalini Nair   | 730          | 9 000             | Salaried Employee | Approval Pending    | Income below threshold                     |\n| Visa      | Sameer Patel   | 600          | 7 500             | Salaried Employee | Rejected            | Bad CIBIL & low income                     |\n| MasterCard| Ritu Mehra     | 800          | –                 | Student          | Approved            | No loan, no arrears                        |\n| Amex      | Om Prakash     | 640          | –                 | Student          | Approval Pending    | Loan present, no arrears                   |\n| Visa      | Kunal Joshi    | 590          | –                 | Student          | Rejected            | Loan & arrears present                     |\n| MasterCard| Deepak Kumar   | 810          | 14 000            | Govt Sector      | Approved            | No EMI, good CIBIL                        |\n| Amex      | Leena Bose     | 650          | 10 000            | Govt Sector      | Approval Pending    | EMI present, bad CIBIL                    |\n\n> **Notes**  \n> *Income is shown as monthly earnings. For students, income is omitted as it is typically nil.  \n> *All credit scores are based on a 0–900 scale; scores ≥ 750 are considered good.  \n> *Application Status reflects the decision logic described in the user story.\n\n---\n\n## Non‑Functional Test Cases – Chat Request Flow\n\n| TC ID | Description | Priority | Expected Result |\n|-------|-------------|----------|-----------------|\n| NFC‑01 | User initiates a chat request from the helpdesk portal. | High | A chat request is created and displayed in the agent queue. |\n| NFC‑02 | Agent accepts the pending chat request. | High | User receives a notification with the agent’s name; agent receives the user’s name. |\n| NFC‑03 | Agent declines or fails to accept the chat request. | Medium | The system displays “please initiate again” to the user. |\n| NFC‑04 | User sends a text message during an active chat. | High | Message appears instantly to the agent. |\n| NFC‑05 | Agent sends a text message back to the user. | High | Message appears instantly to the user. |\n| NFC‑06 | User uploads a JPG attachment during chat. | Medium | Attachment is displayed to the agent; download link appears. |\n| NFC‑07 | Agent uploads a PNG attachment to the user. | Medium | Attachment is displayed to the user; download link appears. |\n| NFC‑08 | Chat is disconnected due to network failure. | Low | Both parties receive a “connection lost” message and an option to reconnect. |\n\nThese test cases ensure that the chat functionality behaves correctly under normal, partial, and failure conditions, while also covering the file‑transfer capability required for a realistic user‑agent interaction.",
+                "reasoning": "We need to generate test data for credit card applications: columns Card Type, Applicant Name, Credit Score, Income, Application Status, Reason (if declined or pending). We need different card types: Visa, MasterCard, Amex? The requirement says \"Different Card Types: Visa, MasterCard\" but example includes Platinum Rewards. We'll include Visa, MasterCard, Amex maybe. Also need non-functional test cases for chat scenario with priority. Provide them in table. Also need test data for credit card application for conditions as specified for different professions. Let's produce table with many rows covering all scenarios. Also produce chat test cases table with priority column. Provide test cases: high, medium, low. Ensure clarity. Output format: tabular. Use Markdown tables. Provide test data rows.\n\nLet's build credit card application test data: For each profession condition, we need applicant name, credit score (like 780 etc), income or salary. For student, we need maybe income=0? Provide \"Income\" maybe as monthly? We'll use values.\n\nAlso mention \"Card Type\" values: Visa, MasterCard, Amex. We'll produce ~15 rows covering all conditions.\n\nThen provide chat test case table: columns: Test Case ID, Description, Priority, Expected Result. Provide maybe 6-8 test cases.\n\nLet's proceed."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "queue_time": 0.042850042,
+        "prompt_tokens": 625,
+        "prompt_time": 0.038381278,
+        "completion_tokens": 1298,
+        "completion_time": 1.3766930259999999,
+        "total_tokens": 1923,
+        "total_time": 1.415074304
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_c5a89987dc",
+    "x_groq": {
+        "id": "req_01k7m7haptfc7bmxp0zr1yetq3"
+    },
+    "service_tier": "on_demand"
+}

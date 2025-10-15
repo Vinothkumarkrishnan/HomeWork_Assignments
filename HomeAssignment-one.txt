@@ -1,0 +1,143 @@
+curl --location 'https://api.groq.com/openai/v1/chat/completions' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer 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' \
+--header 'Cookie: __cf_bm=DVXnwZcbcGBWLjLrpNstwrjZoX.rdNRjK1Y_3U19qbQ-1760535143-1.0.1.1-rv41Ejth8rihMgQcOKvJs3ji2Xxh5owxkfTNew2zR25I.g3su4FyBYDw.IVqjAKm.Paoccpx8logxehrM.fIM5StjVp6TiV6sRK.ErPK3r0' \
+--data '{
+    "messages": [
+        {
+            "role": "user",
+            "content": "Generate non-functional test cases for the following requirement.\nAs a user, I should be able to initiate the chat request from user helpdesk, and the agent should be able to view and accept the chat request. After accepting the request, the user should be notified with the agent'\''s name and be able to have a conversation with the agent. The conversation can include text and attachments (JPEG/PNG files). The user should be able to close the conversation, and the agent should be notified of the closure. Similarly, the agent can close the chat, and the user will be notified. In both cases, the user should be presented with a feedback form for the conversation.Generate test cases in table format.Test cases should have priority- High, Medium or low"
+        },
+        {
+            "role": "system",
+            "content": "I am an performance tester in Technology domain"
+        }
+    ],  
+    "model": "meta-llama/llama-4-scout-17b-16e-instruct"
+}'
+----------------------------------------------------------------------------------------------------------------------------------
+curl --location 'https://api.groq.com/openai/v1/audio/transcriptions' \
+--header 'Authorization: Bearer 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' \
+--header 'Cookie: __cf_bm=DVXnwZcbcGBWLjLrpNstwrjZoX.rdNRjK1Y_3U19qbQ-1760535143-1.0.1.1-rv41Ejth8rihMgQcOKvJs3ji2Xxh5owxkfTNew2zR25I.g3su4FyBYDw.IVqjAKm.Paoccpx8logxehrM.fIM5StjVp6TiV6sRK.ErPK3r0' \
+--form 'model="whisper-large-v3"' \
+--form 'response_format="text"' \
+--form 'file=@"/C:/Users/Vinoth/Downloads/sample-5.opus"'
+________________________________________________________________________________________________________________________________
+curl --location 'https://api.groq.com/openai/v1/chat/completions' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer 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' \
+--header 'Cookie: __cf_bm=DVXnwZcbcGBWLjLrpNstwrjZoX.rdNRjK1Y_3U19qbQ-1760535143-1.0.1.1-rv41Ejth8rihMgQcOKvJs3ji2Xxh5owxkfTNew2zR25I.g3su4FyBYDw.IVqjAKm.Paoccpx8logxehrM.fIM5StjVp6TiV6sRK.ErPK3r0' \
+--data '{
+    "messages": [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "Get me only the texts in the image"
+                },
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": "https://assets.bcci.tv/watermarkoutput/bcci/photos/1851/b13eea17-8faa-4aee-bb8a-3211486bce3a.jpg"
+                    }
+                }
+            ]
+        }
+    ],
+    "model": "meta-llama/llama-4-maverick-17b-128e-instruct",
+    "temperature": 1
+}'
+
+Response:
+{
+    "id": "chatcmpl-451c9826-c59e-4930-a236-9fd7aa872580",
+    "object": "chat.completion",
+    "created": 1760535888,
+    "model": "meta-llama/llama-4-maverick-17b-128e-instruct",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "The text that can be read from the image are: \n1. TATA\n2. MY11CIRCLE\n3. AngelOne\n4. TATA IPL\n5. WONDER CEMENT\n6. CEAT\n7. RuPay\n8. CURVV suv coupe\n9. TATA NEU\n10. FAN PARK\n11. LUMINOUS\n12. BCCI"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "queue_time": 0.106917981,
+        "prompt_tokens": 1907,
+        "prompt_time": 0.045726019,
+        "completion_tokens": 85,
+        "completion_time": 0.219319577,
+        "total_tokens": 1992,
+        "total_time": 0.265045596
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_d2c1f7e199",
+    "x_groq": {
+        "id": "req_01k7m1vgdre068mh8yc6085kjw"
+    },
+    "service_tier": "on_demand"
+}
+-___________________________________________________________________________________________________________
+curl --location 'https://api.groq.com/openai/v1/chat/completions' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer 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' \
+--header 'Cookie: __cf_bm=m_npC9H4YR_qYD2lL7Aj5O8Y0Pc7Vmo0DYH1sjrrGqw-1760536063-1.0.1.1-NqFmExRhY4ypI.GzeFfoaF0hGALx.rZNpvxLb9zY_elS9UzHXlSlqkQTxLyHnAtSs7bdVD1wCU7NFh0vfv2r8AcyNjKXDsQsrVUSwrFy9r0' \
+--data '{
+    "messages": [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "Get me only the texts in the image"
+                },
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": "https://assets.bcci.tv/watermarkoutput/bcci/photos/1851/b13eea17-8faa-4aee-bb8a-3211486bce3a.jpg"
+                    }
+                }
+            ]
+        }
+    ],
+    "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+    "temperature": 1
+}'
+Responses:
+{
+    "id": "chatcmpl-63d24e92-c745-46b3-9435-170ca1b8cad3",
+    "object": "chat.completion",
+    "created": 1760536063,
+    "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "TATA. \nMY 11 CIRCLE. \nAngelOne. \nTATA IPL. \nTATA. \nRuPay. \nTATA NEU. \nWONDER CEMENT. \nCURVV SUV coupe. \nCEAT. \nRuPay. \nWONDER CEMENT. \nCEAT. \nRuPay. \nMY 11 CIRCLE. \nMY 11 CIRCLE. \nMY 11 CIRCLE. \nMY 11 CIRCLE. \nTATA. \nCURVV SUV coupe. \nRuPay. \nAngelOne. \nTATA. \nLUMINOUS \nTATA NEU. \nFAN PARK \nRuPay. \nTATA."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "queue_time": 0.103503364,
+        "prompt_tokens": 1907,
+        "prompt_time": 0.065338732,
+        "completion_tokens": 143,
+        "completion_time": 0.32663344,
+        "total_tokens": 2050,
+        "total_time": 0.391972172
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_37da608fc1",
+    "x_groq": {
+        "id": "req_01k7m20tz7e25acy2bwg3a24ne"
+    },
+    "service_tier": "on_demand"
+}
